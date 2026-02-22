@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram version="1" name="test_diagram.erd">
+	<entities>
+		<data-source id="sqlite_jdbc-19c863ee2ed-26e1c2e680f0f8e3">
+			<entity id="1" name="Album" fq-name="Album" order="0" font="Segoe UI:9:0" x="440" y="424"/>
+			<entity id="2" name="Artist" fq-name="Artist" order="1" font="Segoe UI:9:0" x="628" y="444"/>
+			<entity id="3" name="Customer" fq-name="Customer" order="2" font="Segoe UI:9:0" x="440" y="60"/>
+			<entity id="4" name="Employee" fq-name="Employee" order="3" font="Segoe UI:9:0" x="628" y="40"/>
+			<entity id="5" name="Genre" fq-name="Genre" order="4" font="Segoe UI:9:0" x="440" y="608"/>
+			<entity id="6" name="Invoice" fq-name="Invoice" order="5" font="Segoe UI:9:0" x="231" y="210"/>
+			<entity id="7" name="InvoiceLine" fq-name="InvoiceLine" order="6" font="Segoe UI:9:0" x="40" y="392"/>
+			<entity id="8" name="MediaType" fq-name="MediaType" order="7" font="Segoe UI:9:0" x="440" y="752"/>
+			<entity id="9" name="Playlist" fq-name="Playlist" order="8" font="Segoe UI:9:0" x="231" y="778"/>
+			<entity id="10" name="PlaylistTrack" fq-name="PlaylistTrack" order="9" font="Segoe UI:9:0" x="40" y="671"/>
+			<entity id="11" name="sqlite_schema" fq-name="sqlite_schema" order="10" font="Segoe UI:9:0" x="40" y="815"/>
+			<entity id="12" name="Track" fq-name="Track" order="11" font="Segoe UI:9:0" x="231" y="494"/>
+		</data-source>
+	</entities>
+	<relations>
+		<relation name="FK_Track_Album" fq-name="Track.FK_Track_Album" type="fk" pk-ref="1" fk-ref="12"/>
+		<relation name="FK_Album_Artist" fq-name="Album.FK_Album_Artist" type="fk" pk-ref="2" fk-ref="1"/>
+		<relation name="FK_Invoice_Customer" fq-name="Invoice.FK_Invoice_Customer" type="fk" pk-ref="3" fk-ref="6"/>
+		<relation name="FK_Customer_Employee" fq-name="Customer.FK_Customer_Employee" type="fk" pk-ref="4" fk-ref="3"/>
+		<relation name="FK_Employee_Employee" fq-name="Employee.FK_Employee_Employee" type="fk" pk-ref="4" fk-ref="4">
+			<bend type="rel" x="765" y="234"/>
+			<bend type="rel" x="793" y="220"/>
+			<bend type="rel" x="793" y="193"/>
+			<bend type="rel" x="765" y="179"/>
+		</relation>
+		<relation name="FK_Track_Genre_2" fq-name="Track.FK_Track_Genre_2" type="fk" pk-ref="5" fk-ref="12"/>
+		<relation name="FK_InvoiceLine_Invoice" fq-name="InvoiceLine.FK_InvoiceLine_Invoice" type="fk" pk-ref="6" fk-ref="7"/>
+		<relation name="FK_Track_MediaType_3" fq-name="Track.FK_Track_MediaType_3" type="fk" pk-ref="8" fk-ref="12"/>
+		<relation name="FK_PlaylistTrack_Playlist" fq-name="PlaylistTrack.FK_PlaylistTrack_Playlist" type="fk" pk-ref="9" fk-ref="10"/>
+		<relation name="FK_InvoiceLine_Track_2" fq-name="InvoiceLine.FK_InvoiceLine_Track_2" type="fk" pk-ref="12" fk-ref="7"/>
+		<relation name="FK_PlaylistTrack_Track_2" fq-name="PlaylistTrack.FK_PlaylistTrack_Track_2" type="fk" pk-ref="12" fk-ref="10"/>
+	</relations>
+</diagram>
